@@ -1,0 +1,112 @@
+[
+  {
+    "id": "treat-spot",
+    "type": "choice",
+    "question": "Where should we celebrate your 19th birthday treat?",
+    "options": [
+      "Cozy Cafe & Dessert",
+      "Sunset Drive & Street Food",
+      "Movie & Dinner Night",
+      "Surprise Me"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "dessert-pick",
+    "type": "choice",
+    "question": "What dessert are you craving most right now?",
+    "options": [
+      "Chocolate Truffle Cake",
+      "Cheesecake",
+      "Ice Cream & Brownies",
+      "Red Velvet"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "next-outing",
+    "type": "choice",
+    "question": "Pick our next outing together",
+    "options": [
+      "Golden Hour Photo Walk",
+      "Mall & Arcade Day",
+      "Quiet Park Afternoon",
+      "Late-Night Coffee Run"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "movie-vibe",
+    "type": "choice",
+    "question": "Choose our cozy movie night vibe",
+    "options": [
+      "Warm Rom-Com",
+      "Animated Comfort Film",
+      "Mystery Thriller",
+      "Classic Rewatch Together"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "deep-peace",
+    "type": "choice",
+    "question": "When life gets loud or overwhelming, what brings you peace the fastest?",
+    "options": [
+      "A long quiet talk where you just listen",
+      "Sitting together in comfortable silence",
+      "A late walk with no destination",
+      "Hearing that everything will be okay"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "deep-dream-19",
+    "type": "text",
+    "question": "What is one quiet dream you are carrying into 19 that you haven't told many people about?",
+    "options": [],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "deep-seen",
+    "type": "choice",
+    "question": "What kind of moment makes you feel the most loved and truly seen?",
+    "options": [
+      "Remembering the tiny things I mention once",
+      "Showing up without being asked",
+      "Long unhurried conversations at night",
+      "Being reassured when I doubt myself"
+    ],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "deep-freeze-memory",
+    "type": "text",
+    "question": "If you could freeze one memory of us so you could step back into it anytime, which one would you choose — and why?",
+    "options": [],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "prompt-1797456177921",
+    "type": "text",
+    "question": "When we met?",
+    "options": [],
+    "selectedOption": null,
+    "selectedAt": null
+  },
+  {
+    "id": "prompt-1797456209506",
+    "type": "text",
+    "question": "What is your sweetest memory with me?",
+    "options": [],
+    "selectedOption": null,
+    "selectedAt": null
+  }
+]

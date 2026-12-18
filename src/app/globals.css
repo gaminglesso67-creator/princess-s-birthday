@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  /* Velvet Rose & Candlelight Atelier */
+  --bg-0: #0d070b;
+  --bg-1: #150c12;
+  --surface: #1d1219;
+  --surface-2: #271822;
+  --fg: #fcf6f4;
+  --fg-muted: rgba(252, 246, 244, 0.76);
+  --fg-soft: rgba(252, 246, 244, 0.52);
+  --line: rgba(255, 224, 232, 0.11);
+  --line-strong: rgba(255, 224, 232, 0.22);
+
+  /* Warm Blush Rose & Candlelight Champagne */
+  --accent: #f5a9bc;
+  --accent-deep: #c95d7b;
+  --candle: #f3c88c;
+  --accent-soft: rgba(245, 169, 188, 0.15);
+
+  /* Golden Ratio (φ = 1.618) Type & Spacing Scale */
+  --phi: 1.618;
+  --phi-0: 0.618rem;   /* ~10px */
+  --phi-1: 1rem;       /* 16px */
+  --phi-2: 1.618rem;   /* ~26px */
+  --phi-3: 2.618rem;   /* ~42px */
+  --phi-4: 4.236rem;   /* ~68px */
+  --phi-5: 6.854rem;   /* ~110px */
+
+  /* Semantic compatibility aliases */
+  --paper: var(--bg-0);
+  --paper-warm: var(--bg-1);
+  --paper-card: var(--surface);
+  --ink: var(--fg);
+  --ink-muted: var(--fg-muted);
+  --ink-soft: var(--fg-soft);
+  --gold: var(--accent);
+  --gold-deep: var(--accent);
+  --blush: var(--accent);
+  --night: #090508;
+  --night-surface: var(--surface);
+  --night-ink: var(--fg);
+}
+
+@theme inline {
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-paper-card: var(--paper-card);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-blush: var(--blush);
+  --color-night: var(--night);
+  --color-night-surface: var(--night-surface);
+  --color-night-ink: var(--night-ink);
+
+  /* Unified Typography: ONE primary family + ONE bold cursive focus accent */
+  --font-display: var(--font-primary);
+  --font-sans: var(--font-primary);
+  --font-serif: var(--font-cursive);
+  --font-hand: var(--font-cursive);
+}
+
+/* Base layer so Tailwind utility classes always take precedence without overlap */
+@layer base {
+  html {
+    background-color: var(--bg-0);
+    color: var(--fg);
+    scroll-behavior: auto;
+    caret-color: var(--accent);
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-0);
+    color: var(--fg);
+    font-family: var(--font-primary), system-ui, -apple-system, sans-serif;
+    line-height: 1.618;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    font-family: var(--font-primary), sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.618rem, 6.854vw, 6.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--font-primary), sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 4.236vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-primary), sans-serif;
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+}
+
+/* Readable Bold Calligraphic Italic Focus Utility */
+.font-serif,
+.font-hand {
+  font-family: var(--font-cursive), Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sculpted dark-surface card sheen */
+.atelier-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 224, 232, 0.05) 0%,
+    rgba(255, 224, 232, 0.012) 48%,
+    rgba(255, 224, 232, 0.025) 100%
+  );
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 232, 0.1);
+}
+
+.atelier-card:hover {
+  border-color: rgba(245, 169, 188, 0.36);
+}
+
+/* Stationary glossy buttons — hover changes light/glow only */
+.atelier-btn {
+  background: linear-gradient(180deg, #fcf6f4 0%, #eadce0 100%);
+  color: #0d070b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 10px 30px -10px rgba(245, 169, 188, 0.35);
+  transition: filter 220ms ease, box-shadow 220ms ease;
+}
+
+.atelier-btn:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(245, 169, 188, 0.65),
+    0 0 32px -4px rgba(245, 169, 188, 0.58);
+}
+
+.atelier-btn-ghost {
+  background: rgba(255, 224, 232, 0.04);
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 232, 0.08);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.atelier-btn-ghost:hover {
+  background: rgba(245, 169, 188, 0.12);
+  border-color: rgba(245, 169, 188, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 232, 0.15),
+    0 0 24px -6px rgba(245, 169, 188, 0.38);
+}
+
+/* Themed browser surfaces */
+::selection {
+  background-color: rgba(245, 169, 188, 0.3);
+  color: #fcf6f4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 224, 232, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 169, 188, 0.65);
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: slow-orbit var(--orbit-duration, 36s) linear infinite;
+}
+
+.animate-orbit:hover {
+  animation-play-state: paused;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.animate-twinkle {
+  animation: star-twinkle var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes eclipse-drift {
+  from {
+    transform: translate(-50%, 0) translateX(-32px);
+  }
+  to {
+    transform: translate(-50%, 0) translateX(32px);
+  }
+}
+
+.animate-eclipse {
+  animation: eclipse-drift 16s ease-in-out infinite alternate;
+}
+
+/* Scroll-blooming baby pink shade for section headings */
+.heading-baby-pink {
+  color: #fbc2d7;
+  text-shadow: 0 0 26px rgba(251, 194, 215, 0.28);
+  transition:
+    color 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-in-view="false"] .heading-baby-pink {
+  color: rgba(252, 246, 244, 0.42);
+  text-shadow: 0 0 0 rgba(251, 194, 215, 0);
+}
+
+[data-in-view="true"] .heading-baby-pink {
+  color: #fbc2d7;
+  text-shadow: 0 0 30px rgba(251, 194, 215, 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-twinkle,
+  .animate-eclipse {
+    animation: none !important;
+  }
+}
