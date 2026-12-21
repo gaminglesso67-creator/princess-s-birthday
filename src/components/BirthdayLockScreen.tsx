@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Delete, Heart, RotateCcw } from "lucide-react";
 import { EDITORIAL_EASE, SculptedEclipseGlow } from "./MotionPrimitives";
 
-const PASSCODE = "20102026"; // 20 10 2026
+const PASSCODE = "19102026"; // 19 10 2026
 
 type CharacterMood = "idle" | "happy" | "sad" | "celebrate";
 
