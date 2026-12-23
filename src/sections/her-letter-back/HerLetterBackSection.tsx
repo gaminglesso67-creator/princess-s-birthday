@@ -31,7 +31,9 @@ export function HerLetterBackSection() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  // Observe every section in the website so exploring them smoothly unlocks this final letter
+  // Observe every section in the website so exploring them smoothly unlocks this final letter.
+  // Uses a low threshold (0.01) + scroll-position check so tall mobile sections (like the Memory Museum)
+  // always register as visited even when taller than the viewport.
   useEffect(() => {
     const ids = REQUIRED_CHAPTERS.map((s) => s.id);
     const elements = ids
@@ -39,6 +41,21 @@ export function HerLetterBackSection() {
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
+
+    const markSeen = (newlySeen: string[]) => {
+      if (newlySeen.length === 0) return;
+      setVisitedIds((prev) => {
+        const set = new Set(prev);
+        let changed = false;
+        for (const id of newlySeen) {
+          if (!set.has(id)) {
+            set.add(id);
+            changed = true;
+          }
+        }
+        return changed ? Array.from(set) : prev;
+      });
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,26 +65,35 @@ export function HerLetterBackSection() {
             newlySeen.push(entry.target.id);
           }
         }
-        if (newlySeen.length > 0) {
-          setVisitedIds((prev) => {
-            const set = new Set(prev);
-            let changed = false;
-            for (const id of newlySeen) {
-              if (!set.has(id)) {
-                set.add(id);
-                changed = true;
-              }
-            }
-            return changed ? Array.from(set) : prev;
-          });
-        }
+        markSeen(newlySeen);
       },
-      { threshold: 0.15 }
+      { threshold: 0.01 }
     );
 
     elements.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    // Scroll fallback: any section scrolled into or above the viewport counts as visited
+    const checkScrolledSections = () => {
+      const triggerY = window.innerHeight * 0.88;
+      const seen: string[] = [];
+      for (const el of elements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom >= 0) {
+          seen.push(el.id);
+        }
+      }
+      markSeen(seen);
+    };
+
+    checkScrolledSections();
+    window.addEventListener("scroll", checkScrolledSections, { passive: true });
+    window.addEventListener("resize", checkScrolledSections, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkScrolledSections);
+      window.removeEventListener("resize", checkScrolledSections);
+    };
   }, []);
 
   const totalRequired = REQUIRED_CHAPTERS.length;
