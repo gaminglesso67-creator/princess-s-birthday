@@ -300,6 +300,7 @@ export const sectionDirectory = [
   { id: "december-29", label: "29 December Through the Years" },
   { id: "future-letter", label: "A Letter from Your Future" },
   { id: "memory-museum", label: "The Memory Museum" },
+  { id: "love-letter-portrait", label: "Love Letter Portrait" },
   { id: "open-when", label: "Open When... Letters" },
   { id: "soundtrack", label: "Songs I Wrote For You" },
   { id: "handwritten-note", label: "A Digital Handwritten Note" },

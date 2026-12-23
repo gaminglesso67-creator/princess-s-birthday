@@ -27,6 +27,7 @@ import { OurStoryFilmSection } from "@/sections/our-story-film/OurStoryFilmSecti
 import { December29YearsSection } from "@/sections/december-29-years/December29YearsSection";
 import { LetterFromFutureSection } from "@/sections/letter-from-future/LetterFromFutureSection";
 import { MemoryMuseumSection } from "@/sections/memory-museum/MemoryMuseumSection";
+import { LoveLetterPortraitSection } from "@/sections/love-letter-portrait/LoveLetterPortraitSection";
 import { OpenWhenLettersSection } from "@/sections/open-when-letters/OpenWhenLettersSection";
 import { OurLittleSoundtrackSection } from "@/sections/our-little-soundtrack/OurLittleSoundtrackSection";
 import { DigitalHandwrittenNoteSection } from "@/sections/digital-handwritten-note/DigitalHandwrittenNoteSection";
@@ -68,6 +69,7 @@ export default function BirthdayPage() {
           <December29YearsSection />
           <LetterFromFutureSection />
           <MemoryMuseumSection />
+          <LoveLetterPortraitSection />
           <OpenWhenLettersSection />
           <OurLittleSoundtrackSection />
           <DigitalHandwrittenNoteSection />
